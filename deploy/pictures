@@ -1,0 +1,10 @@
+#!/bin/sh
+# Draws the link preview and the icons from the pages beside this script. macOS, with Chrome.
+set -e
+cd "$(dirname "$0")"
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+shot() { "$CHROME" --headless=new --disable-gpu --hide-scrollbars --user-data-dir="$(mktemp -d)" --virtual-time-budget=8000 --window-size="$2" --screenshot="$PWD/../$3" "file://$PWD/$1" 2>/dev/null; }
+shot preview.html 1200,630 preview.png &
+shot icon.html 180,180 apple-touch-icon.png &
+wait
+sips -z 96 96 ../apple-touch-icon.png --out ../favicon.png >/dev/null

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Copies the site to the server. Run it again after each change.
+# deploy/target (not in git) holds where to: user@host:/path/
+set -e
+cd "$(dirname "$0")/.."
+rsync -av index.html desk-dark.jpg desk-candy.jpg preview.png favicon.png apple-touch-icon.png "$(cat deploy/target)"
