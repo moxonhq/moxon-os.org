@@ -1,375 +1,1190 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moxon</title>
-<meta name="description" content="An open-source operating system for people who make things: a computer you can reshape, all the way down. Runs on a Raspberry Pi 4, and in a window on a Mac.">
-<link rel="canonical" href="https://moxon-os.org/">
-<link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Moxon">
-<meta property="og:title" content="Moxon: a computer you can reshape, all the way down">
-<meta property="og:description" content="An open-source operating system for people who make things: a computer you can reshape, all the way down. Runs on a Raspberry Pi 4, and in a window on a Mac.">
-<meta property="og:url" content="https://moxon-os.org/">
-<meta property="og:image" content="https://moxon-os.org/preview.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A title page in the style of a 1670s book: Moxon, or, a computer you can reshape, all the way down.">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<style>
-/* VOICE a project site for developers: plain, honest about what's early
-   IDEA a 1678 trade manual, Moxon's own kind of book: a title page, a preface, then numbered parts with plates
-   PICTURE the real desktop as "Plate 1" under the title page; the restyled desktop as "Plate 2"
-   COLOUR rag-paper ground, printer's black ink, one vermilion for rubrics (red-and-black title pages), a grey plate tint
-   TYPE the Fell types (bought for Oxford in the early 1670s) for headings + IBM Plex Sans for text + IBM Plex Mono for code
-   LAYOUT nav; a centred, ruled title page; then left-aligned parts, each opened by a "Numb." line and a double rule; stacks below 760px */
-:root{color-scheme:light dark;
-  --paper:light-dark(#efeee7,#131417);
-  --ink:light-dark(#17181b,#eceae2);
-  --soft:light-dark(#565750,#a9a79d);
-  --rule:light-dark(#17181b,#eceae2);
-  --hair:light-dark(#cfcec3,#33353b);
-  --plate:light-dark(#e2e1d7,#1c1e23);
-  --rubric:light-dark(#b3211a,#ff7b62);
-  --display:"IM Fell English",Georgia,"Times New Roman",serif;
-  --caps:"IM Fell English SC","IM Fell English",Georgia,serif;
-  --body:"IBM Plex Sans",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
-a{color:var(--rubric);text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--rubric);outline-offset:3px}
-img{max-width:100%;display:block}
-.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1120px;margin:0 auto}
-h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,56px)}
-h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:14px}
-h3{font-size:24px;margin-bottom:6px}
-p{margin:0 0 14px;max-width:66ch}
-.small{font-size:14px;color:var(--soft)}
-.sc{font-family:var(--caps);letter-spacing:.06em}
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Moxon</title>
+        <meta
+            name="description"
+            content="An open-source operating system for people who make things: a computer you can reshape, all the way down. Runs on a Raspberry Pi 4, and in a window on a Mac."
+        />
+        <link rel="canonical" href="https://moxon-os.org/" />
+        <link rel="icon" href="favicon.png" type="image/png" sizes="96x96" />
+        <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Moxon" />
+        <meta
+            property="og:title"
+            content="Moxon: a computer you can reshape, all the way down"
+        />
+        <meta
+            property="og:description"
+            content="An open-source operating system for people who make things: a computer you can reshape, all the way down. Runs on a Raspberry Pi 4, and in a window on a Mac."
+        />
+        <meta property="og:url" content="https://moxon-os.org/" />
+        <meta property="og:image" content="https://moxon-os.org/preview.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+            property="og:image:alt"
+            content="A title page in the style of a 1670s book: Moxon, or, a computer you can reshape, all the way down."
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            /* A 1678 trade manual, Moxon's own kind of book: a title page, a preface, then numbered parts with plates.
+   Paper, black ink and one red. Fell types for headings, IBM Plex for text and code. */
+            :root {
+                color-scheme: light dark;
+                --paper: light-dark(#efeee7, #131417);
+                --ink: light-dark(#17181b, #eceae2);
+                --soft: light-dark(#565750, #a9a79d);
+                --hair: light-dark(#cfcec3, #33353b);
+                --plate: light-dark(#e2e1d7, #1c1e23);
+                --red: light-dark(#b3211a, #ff7b62);
+                --display: "IM Fell English", Georgia, "Times New Roman", serif;
+                --caps: "IM Fell English SC", "IM Fell English", Georgia, serif;
+                --body: "IBM Plex Sans", system-ui, sans-serif;
+                --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+                /* Space beside the content, which is at most 1120px wide. */
+                --side: max(5vw, 16px, (100% - 1120px) / 2);
+                --band: clamp(40px, 6vw, 84px);
+            }
+            :root[data-theme="light"] {
+                color-scheme: light;
+            }
+            :root[data-theme="dark"] {
+                color-scheme: dark;
+            }
 
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-nav .wrap{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;padding:10px max(5vw,16px)}
-nav .brand{font-family:var(--caps);letter-spacing:.08em;font-size:24px;color:var(--ink);text-decoration:none;margin-right:auto}
-nav .links{display:flex;gap:4px 18px;flex-wrap:wrap}
-nav .links a{color:var(--ink);text-decoration:none;font-size:15px;padding:6px 0}
-nav .links a:hover{color:var(--rubric)}
-.draft{border-bottom:1px solid var(--hair);font-size:14px;color:var(--soft);text-align:center;padding:8px 16px}
+            /* Basics */
+            * {
+                box-sizing: border-box;
+                min-width: 0;
+            }
+            html {
+                scroll-padding-top: 72px;
+                scroll-behavior: smooth;
+            }
+            body {
+                margin: 0;
+                background: var(--paper);
+                color: var(--ink);
+                font: 17px/1.6 var(--body);
+                overflow-x: clip;
+            }
+            a {
+                color: var(--red);
+                text-underline-offset: 3px;
+            }
+            :focus-visible {
+                outline: 3px solid var(--red);
+                outline-offset: 3px;
+            }
+            h1,
+            h2,
+            h3 {
+                font-family: var(--display);
+                font-weight: 400;
+                line-height: 1.1;
+                margin: 0;
+                text-wrap: balance;
+            }
+            h2 {
+                font-size: clamp(30px, 3.6vw, 42px);
+                margin-bottom: 14px;
+            }
+            h2 small {
+                font-style: italic;
+                font-size: 18px;
+                color: var(--red);
+                white-space: nowrap;
+            }
+            h3 {
+                font-size: 24px;
+                margin-bottom: 6px;
+            }
+            p {
+                margin: 0 0 14px;
+                max-width: 66ch;
+            }
+            ul {
+                padding-left: 20px;
+                margin: 8px 0 0;
+            }
+            ul li {
+                margin-bottom: 7px;
+            }
+            dl,
+            dd {
+                margin: 0;
+            }
+            hr {
+                border: 0;
+                border-top: 3px solid var(--ink);
+                border-bottom: 1px solid var(--ink);
+                height: 7px;
+                margin: 0;
+            }
+            pre {
+                background: var(--plate);
+                border: 1px solid var(--hair);
+                padding: 14px 16px;
+                overflow-x: auto;
+                font: 13.5px/1.55 var(--mono);
+                margin: 10px 0 0;
+            }
+            code {
+                font-family: var(--mono);
+                font-size: 0.88em;
+                overflow-wrap: anywhere;
+            }
+            .note {
+                font-size: 14px;
+                color: var(--soft);
+                margin-top: 12px;
+            }
 
-/* title page */
-.title{padding-bottom:0}
-.tp{border:1px solid var(--rule);outline:3px solid var(--rule);outline-offset:4px;margin:7px;padding:clamp(24px,4vw,48px) clamp(18px,5vw,64px);text-align:center;display:grid;gap:18px;justify-items:center}
-.tp .name{font-family:var(--caps);font-size:clamp(56px,11vw,128px);line-height:.95;letter-spacing:.1em;margin-right:-.1em;color:var(--rubric)}
-.tp .or{font-family:var(--display);font-style:italic;font-size:20px;color:var(--soft)}
-.tp h1{max-width:18ch}
-.tp .lede{font-size:18px;max-width:62ch;margin:0}
-.tp hr{width:min(100%,420px)}
-.imprint{font-family:var(--display);font-style:italic;font-size:17px;color:var(--soft);margin:0}
-hr{border:0;border-top:3px solid var(--rule);height:7px;border-bottom:1px solid var(--rule);margin:0}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font:600 16px var(--body);text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
-.btn.go{background:var(--ink);color:var(--paper)}
-.btn:hover{border-color:var(--rubric)}
-figure{margin:0}
-.plate{border:1px solid var(--rule);background:var(--plate);padding:clamp(6px,1vw,12px)}
-.plate img{border:1px solid var(--hair);width:100%;height:auto}
-figcaption{font-family:var(--display);font-style:italic;font-size:17px;color:var(--soft);margin-top:10px}
-figcaption b{font-family:var(--caps);font-style:normal;font-weight:400;letter-spacing:.06em;color:var(--ink);margin-right:6px}
-.title figure{margin-top:clamp(28px,4vw,48px)}
+            /* Top of the page */
+            .notice {
+                max-width: none;
+                margin: 0;
+                border-bottom: 1px solid var(--hair);
+                font-size: 14px;
+                color: var(--soft);
+                text-align: center;
+                padding: 8px 16px;
+            }
+            body > nav {
+                position: sticky;
+                top: 0;
+                z-index: 5;
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 6px 22px;
+                padding: 10px
+                    calc(max(0px, (100% - 1120px) / 2) + max(5vw, 16px));
+                background: color-mix(in srgb, var(--paper) 93%, transparent);
+                backdrop-filter: blur(8px);
+                border-bottom: 1px solid var(--ink);
+            }
+            body > nav > a {
+                font-family: var(--caps);
+                letter-spacing: 0.08em;
+                font-size: 24px;
+                color: var(--ink);
+                text-decoration: none;
+                margin-right: auto;
+            }
+            body > nav > button {
+                display: none;
+            }
+            #contents {
+                position: static;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px 18px;
+                margin: 0;
+                padding: 0;
+                border: 0;
+                background: none;
+                overflow: visible;
+                list-style: none;
+            }
+            #contents li {
+                margin: 0;
+            }
+            #contents a {
+                display: block;
+                color: var(--ink);
+                text-decoration: none;
+                font-size: 15px;
+                padding: 1.5px 0;
+            }
+            #contents a:hover {
+                color: var(--red);
+            }
 
-/* parts */
-.part{border-top:0}
-.numb{display:flex;align-items:baseline;gap:14px;font-family:var(--caps);letter-spacing:.08em;font-size:17px;color:var(--rubric);margin-bottom:18px}
-.numb::after{content:"";flex:1;border-top:3px solid var(--rule);height:7px;border-bottom:1px solid var(--rule);align-self:center}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:start}
-.preface blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(23px,2.5vw,30px);line-height:1.3}
-.dropcap::first-letter{font-family:var(--display);float:left;font-size:4.6em;line-height:.82;padding:6px 10px 0 0;color:var(--rubric)}
+            /* Title page */
+            .title-page {
+                margin: calc(var(--band) + 7px) calc(var(--side) + 7px) 0;
+                border: 1px solid var(--ink);
+                outline: 3px solid var(--ink);
+                outline-offset: 4px;
+                padding: clamp(24px, 4vw, 48px) clamp(18px, 5vw, 64px);
+                display: grid;
+                gap: 18px;
+                justify-items: center;
+                text-align: center;
+            }
+            .title-page h1 {
+                display: grid;
+                gap: 18px;
+                justify-items: center;
+                font-size: clamp(34px, 5vw, 56px);
+            }
+            .title-page h1 strong {
+                font: 400 clamp(56px, 11vw, 128px)/0.95 var(--caps);
+                letter-spacing: 0.1em;
+                margin-right: -0.1em;
+                color: var(--red);
+            }
+            .title-page h1 em {
+                font-size: 20px;
+                line-height: 1.6;
+                color: var(--soft);
+            }
+            .title-page h1 span {
+                max-width: 18ch;
+            }
+            .title-page hr {
+                width: min(100%, 420px);
+            }
+            .title-page p {
+                font-size: 18px;
+                max-width: 62ch;
+                margin: 0;
+            }
+            .title-page .imprint {
+                font: italic 17px/1.6 var(--display);
+                color: var(--soft);
+            }
+            .actions,
+            .title-page .actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin: 0;
+            }
+            .title-page .actions {
+                justify-content: center;
+            }
+            .actions a {
+                display: inline-flex;
+                align-items: center;
+                min-height: 46px;
+                padding: 0 20px;
+                font: 600 16px var(--body);
+                text-decoration: none;
+                border: 2px solid var(--ink);
+                color: var(--ink);
+            }
+            .actions a:first-child {
+                background: var(--ink);
+                color: var(--paper);
+            }
+            .actions a:hover {
+                border-color: var(--red);
+            }
 
-.man{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 56px;align-items:start}
-.life{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.life li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--hair)}
-.life b{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.2;color:var(--rubric);font-variant-numeric:tabular-nums}
-.then{margin-top:28px;border:1px solid var(--rule);background:var(--plate);padding:18px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px}
-.then p{margin:0;font-size:16px}
-.then .sc{display:block;font-size:15px;color:var(--rubric);margin-bottom:2px}
+            /* Plates */
+            figure {
+                margin: 0;
+            }
+            main > figure {
+                margin: clamp(28px, 4vw, 48px) var(--side) 0;
+            }
+            figure img {
+                --mat: clamp(6px, 1vw, 12px);
+                display: block;
+                width: 100%;
+                height: auto;
+                padding: calc(var(--mat) + 1px);
+                background: var(--plate);
+                border: 1px solid var(--ink);
+                outline: 1px solid var(--hair);
+                outline-offset: calc(-2px - var(--mat));
+            }
+            figcaption {
+                font-family: var(--display);
+                font-style: italic;
+                font-size: 17px;
+                color: var(--soft);
+                margin-top: 10px;
+            }
+            figcaption b {
+                font-family: var(--caps);
+                font-style: normal;
+                font-weight: 400;
+                letter-spacing: 0.06em;
+                color: var(--ink);
+                margin-right: 2px;
+            }
 
-.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
-.lv .n{display:block;font-family:var(--caps);letter-spacing:.06em;font-size:15px;color:var(--rubric);margin-bottom:2px}
-pre{background:var(--plate);border:1px solid var(--hair);padding:14px 16px;overflow-x:auto;font:13.5px/1.55 var(--mono);margin:10px 0 0;position:relative}
-code{font-family:var(--mono);font-size:.88em;overflow-wrap:anywhere}
-.compare{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:start}
-.frame{position:relative;aspect-ratio:16/10;border:1px solid var(--hair);overflow:hidden}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s;border:0}
-.seg{display:flex;flex-direction:column;gap:10px}
-.seg button{min-height:46px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 16px var(--body);cursor:pointer;text-align:left;padding:0 16px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 56px;margin-top:22px}
-.rows p{margin:0}
-.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:baseline}
-.steps li::before{content:counter(s) ".";font-family:var(--display);font-size:26px;line-height:1;color:var(--rubric)}
-.soon{font-family:var(--display);font-style:italic;font-size:18px;color:var(--rubric);white-space:nowrap}
-.cmds{position:relative}
-.copy{position:absolute;top:8px;right:8px;min-height:32px;padding:0 10px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:500 13px var(--body);cursor:pointer}
-.status ul,.qs{padding-left:20px;margin:8px 0 0}
-.status li,.qs li{margin-bottom:7px}
-.close .ctas{justify-content:flex-start;margin-top:18px}
-footer{border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px 40px}
-footer p{margin:0 0 8px;max-width:none}
-.menu{display:none;position:relative}
-.menu summary{cursor:pointer;list-style:none;border:1px solid var(--ink);padding:9px 14px;font-weight:600;font-size:15px}
-.menu summary::-webkit-details-marker{display:none}
-.menu summary:focus-visible{outline:3px solid var(--rubric);outline-offset:3px}
-.menu div{position:absolute;right:0;top:calc(100% + 8px);min-width:210px;background:var(--paper);border:1px solid var(--rule);display:grid}
-.menu div a{color:var(--ink);text-decoration:none;padding:11px 16px;border-bottom:1px solid var(--hair)}
-.menu div a:last-child{border-bottom:0}
-@media(max-width:900px){.levels,.then{grid-template-columns:minmax(0,1fr)}.compare{grid-template-columns:minmax(0,1fr)}.seg{flex-direction:row;flex-wrap:wrap}.seg button{flex:1}}
-@media(max-width:760px){.two,.rows,.man,footer .wrap{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.menu{display:block}.copy{position:static;margin-top:8px;min-height:40px;padding:0 16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img{transition:none}}
-</style>
-</head>
-<body>
-<div class="draft">Early days: Moxon was called IdealOS until December 2026, and the code and docs still use that name.</div>
-<nav aria-label="Main"><div class="wrap">
-  <a class="brand" href="#top">Moxon</a>
-  <div class="links"><a href="#name">The name</a><a href="#yours">Make it yours</a><a href="#why">Underneath</a><a href="#install">Try it</a><a href="#app">Write an app</a><a href="#status">Status</a><a href="#feedback">Feedback</a><a href="https://github.com/moxonhq/moxon-os">GitHub</a></div>
-  <details class="menu"><summary>Contents</summary><div><a href="#name">The name</a><a href="#yours">Make it yours</a><a href="#why">Underneath</a><a href="#install">Try it</a><a href="#app">Write an app</a><a href="#status">Status</a><a href="#feedback">Feedback</a><a href="https://github.com/moxonhq/moxon-os">GitHub</a></div></details>
-</div></nav>
+            /* Parts */
+            main > section {
+                padding: var(--band) var(--side);
+            }
+            .numb {
+                display: flex;
+                align-items: baseline;
+                gap: 14px;
+                max-width: none;
+                font: 17px/1.6 var(--caps);
+                letter-spacing: 0.08em;
+                color: var(--red);
+                margin-bottom: 18px;
+            }
+            .numb::after {
+                content: "";
+                flex: 1;
+                align-self: center;
+                height: 7px;
+                border-top: 3px solid var(--ink);
+                border-bottom: 1px solid var(--ink);
+            }
+            .columns {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px 56px;
+                align-items: start;
+            }
+            .motto {
+                font-family: var(--display);
+                font-style: italic;
+                font-size: clamp(23px, 2.5vw, 30px);
+                line-height: 1.3;
+                margin: 0;
+                max-width: none;
+            }
 
-<header class="band title" id="top"><div class="wrap">
-  <div class="tp">
-    <div class="name" aria-hidden="true">Moxon</div>
-    <div class="or">or,</div>
-    <h1>A computer you can reshape, all the way down</h1>
-    <hr>
-    <p class="lede">Moxon is an experimental open-source operating system for people who make things. Every app is a small TypeScript program you can change while it runs, every button and window is styled by sheets you can edit, and all your things live in one database your tools can reach. It's early, and I'm looking for developers to try it and tell me what they find.</p>
-    <div class="ctas"><a class="btn go" href="#install">Try it on your Mac</a><a class="btn" href="https://github.com/moxonhq/moxon-os">Source on GitHub</a></div>
-    <hr>
-    <p class="imprint">Built in the open under the Apache 2.0 licence. Made for the Raspberry Pi 4.</p>
-  </div>
-  <figure>
-    <div class="plate"><img src="desk-dark.jpg" alt="The Moxon desktop in its dark theme: a Photos window, an Editor with a Lisbon trip note, and an Activity Monitor showing CPU, memory, GPU and frame rate." width="1800" height="1125"></div>
-    <figcaption><b>Plate 1.</b>The desktop: Photos, the Editor and the Activity Monitor.</figcaption>
-  </figure>
-</div></header>
+            /* Of the name */
+            #name .columns {
+                grid-template-columns: 1.35fr 1fr;
+                row-gap: 28px;
+            }
+            #name h2 + p::first-letter {
+                font-family: var(--display);
+                float: left;
+                font-size: 4.6em;
+                line-height: 0.82;
+                padding: 6px 10px 0 0;
+                color: var(--red);
+            }
+            .life {
+                display: grid;
+                grid-template-columns: 78px 1fr;
+                border-top: 1px solid var(--ink);
+            }
+            .life > * {
+                padding: 10px 0;
+                border-bottom: 1px solid var(--hair);
+            }
+            .life dt {
+                font: 22px/1.2 var(--display);
+                color: var(--red);
+            }
+            .then {
+                margin-top: 28px;
+                border: 1px solid var(--ink);
+                background: var(--plate);
+                padding: 18px 20px;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 18px 32px;
+                font-size: 16px;
+            }
+            .then dt {
+                font: 15px/1.6 var(--caps);
+                letter-spacing: 0.06em;
+                color: var(--red);
+                margin-bottom: 2px;
+            }
 
-<section class="band part preface"><div class="wrap">
-  <div class="numb">The Preface</div>
-  <div class="two">
-    <blockquote>Think of an old joiner's workbench, with every tool within reach and a few jigs you built yourself for the jobs you do most.</blockquote>
-    <div>
-      <p>Most computers hand you finished tools and a settings screen. Moxon is meant to be a workbench: a place to make things, organised the way you work, where nothing you make gets lost.</p>
-      <p>Woodworkers don't only use tools; they build jigs, small tools made for exactly the job in front of them. Moxon expects you to do the same, from the colour of a scrollbar to an app of your own.</p>
-    </div>
-  </div>
-</div></section>
+            /* Numb. I */
+            .levels {
+                list-style: none;
+                margin: 28px 0 0;
+                padding: 0;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 28px;
+            }
+            .levels small {
+                display: block;
+                font: 15px/1.6 var(--caps);
+                letter-spacing: 0.06em;
+                color: var(--red);
+                margin-bottom: 2px;
+            }
+            .compare {
+                margin-top: 40px;
+                display: grid;
+                grid-template-columns: 1fr 260px;
+                gap: 24px;
+                align-items: start;
+            }
+            .compare figure {
+                display: grid;
+            }
+            .compare img {
+                grid-area: 1 / 1;
+            }
+            .compare img + img {
+                transition:
+                    opacity 0.45s,
+                    visibility 0.45s;
+            }
+            .compare:not(:has([value="candy"]:checked)) img + img {
+                opacity: 0;
+                visibility: hidden;
+            }
+            .compare .note {
+                margin-top: 0;
+            }
+            fieldset {
+                border: 0;
+                margin: 0;
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            fieldset label {
+                display: flex;
+                align-items: center;
+                min-height: 46px;
+                padding: 0 16px;
+                border: 2px solid var(--ink);
+                font: 600 16px var(--body);
+                cursor: pointer;
+            }
+            fieldset label:has(:checked) {
+                background: var(--ink);
+                color: var(--paper);
+            }
+            fieldset label:has(:focus-visible) {
+                outline: 3px solid var(--red);
+                outline-offset: 3px;
+            }
+            fieldset input {
+                position: absolute;
+                opacity: 0;
+                pointer-events: none;
+            }
 
-<section class="band part" id="name"><div class="wrap">
-  <div class="numb">Of the Name</div>
-  <div class="man">
-    <div>
-      <h2>Joseph Moxon wrote the trades down</h2>
-      <p class="dropcap">Joseph Moxon was a London printer and a maker of globes, maps and mathematical instruments, trading at the sign of Atlas. In 1678 he began <i>Mechanick Exercises, or the Doctrine of Handy-Works</i>, sold in numbers, a part at a time.</p>
-      <p>It set out in plain English, with engraved plates, how smiths, joiners, carpenters and turners did their work. Until then that knowledge mostly passed from master to apprentice and was seldom written down.</p>
-      <p>A second volume did the same for his own trade. Historians count it the first comprehensive manual of printing in any language, down to how to cut the punches and cast the type.</p>
-      <p>This operating system is named for him because it wants the same thing for a computer: every part written down, open to read, and yours to remake.</p>
-    </div>
-    <ul class="life" aria-label="Moxon's life in dates">
-      <li><b>1627</b><span>Born in Wakefield, Yorkshire, a printer's son.</span></li>
-      <li><b>1662</b><span>Named hydrographer to King Charles II for his globes and charts.</span></li>
-      <li><b>1678</b><span>The first number of <i>Mechanick Exercises</i>, on smithing. Elected to the Royal Society the same year, the first tradesman among its Fellows.</span></li>
-      <li><b>1683</b><span>The second volume, on the whole art of printing.</span></li>
-      <li><b>1691</b><span>Died. Woodworkers still build the double-screw vise he described, and call it a Moxon vise.</span></li>
-    </ul>
-  </div>
-  <div class="then">
-    <p><span class="sc">His book</span>A trade's secrets, printed for anyone who could read.</p>
-    <p><span class="sc">His method</span>Start from the tools: name each one, draw it, then show how to make the work.</p>
-    <p><span class="sc">This system</span>The Inspector opens any app to its layout, source and data, and every style sheet is a document you can edit.</p>
-  </div>
-</div></section>
+            /* Numb. II */
+            #why .columns {
+                margin-top: 22px;
+                row-gap: 34px;
+            }
+            #why .columns p {
+                margin: 0;
+            }
 
-<section class="band part" id="yours"><div class="wrap">
-  <div class="numb">Numb. I. Of Making It Yours</div>
-  <h2>Three levels, each one step deeper</h2>
-  <p>None of them needs a rebuild or a reboot.</p>
-  <div class="levels">
-    <div class="lv"><span class="n">Restyle</span><h3>Change how everything looks</h3>
-      <p>Windows, buttons, lists, sliders and scrollbars are drawn from CSS-like style sheets: the system's, and each app's own. Edit one and the screen restyles as you type.</p>
-      <pre><code>:root  { --accent: #d9480f; }
+            /* Numb. III and IV: commands. The script adds the Copy buttons. */
+            .copyable {
+                position: relative;
+            }
+            .copyable button {
+                position: absolute;
+                top: 8px;
+                right: 8px;
+                min-height: 32px;
+                padding: 0 10px;
+                border: 1px solid var(--ink);
+                background: var(--paper);
+                color: var(--ink);
+                font: 500 13px var(--body);
+                cursor: pointer;
+            }
+            .steps {
+                counter-reset: step;
+                list-style: none;
+                padding: 0;
+                margin: 20px 0 0;
+                display: grid;
+                gap: 14px;
+            }
+            .steps li {
+                counter-increment: step;
+                padding-left: 46px;
+            }
+            .steps li::before {
+                content: counter(step) ".";
+                display: inline-block;
+                width: 46px;
+                margin-left: -46px;
+                font: 26px/1 var(--display);
+                color: var(--red);
+            }
+
+            /* Numb. VI */
+            .where {
+                list-style: none;
+                padding: 0;
+                margin: 0 0 18px;
+            }
+            .where li {
+                margin: 0;
+            }
+
+            footer {
+                border-top: 1px solid var(--ink);
+                padding: 28px var(--side);
+                font-size: 14px;
+                color: var(--soft);
+                display: grid;
+                grid-template-columns: 1.6fr 1fr;
+                column-gap: 40px;
+            }
+            footer p {
+                margin: 0 0 8px;
+                max-width: none;
+            }
+            footer p:last-child {
+                grid-area: 1 / 2 / span 2;
+            }
+
+            /* Smaller screens */
+            @media (max-width: 900px) {
+                .levels,
+                .then,
+                .compare {
+                    grid-template-columns: 1fr;
+                }
+                fieldset {
+                    flex-flow: row wrap;
+                }
+                fieldset label {
+                    flex: 1;
+                }
+            }
+            @media (max-width: 760px) {
+                .columns,
+                #name .columns,
+                footer {
+                    grid-template-columns: 1fr;
+                }
+                footer p:last-child {
+                    grid-area: auto;
+                    margin-top: 12px;
+                }
+                .copyable button {
+                    position: static;
+                    margin-top: 8px;
+                    min-height: 40px;
+                    padding: 0 16px;
+                }
+
+                /* The links become a menu that the Contents button opens. */
+                body > nav > button {
+                    display: block;
+                    anchor-name: --menu;
+                    cursor: pointer;
+                    border: 1px solid var(--ink);
+                    background: none;
+                    color: var(--ink);
+                    padding: 9px 14px;
+                    font: 600 15px/1.6 var(--body);
+                }
+                #contents {
+                    position: fixed;
+                    inset: auto;
+                    top: 72px;
+                    right: max(5vw, 16px);
+                    min-width: 210px;
+                    background: var(--paper);
+                    border: 1px solid var(--ink);
+                    gap: 0;
+                    flex-direction: column;
+                }
+                #contents:not(:popover-open) {
+                    display: none;
+                }
+                #contents a {
+                    padding: 11px 16px;
+                    font-size: 17px;
+                }
+                #contents li + li {
+                    border-top: 1px solid var(--hair);
+                }
+                @supports (top: anchor(bottom)) {
+                    #contents {
+                        top: calc(anchor(--menu bottom, 64px) + 8px);
+                    }
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                html {
+                    scroll-behavior: auto;
+                }
+                .compare img + img {
+                    transition: none;
+                }
+            }
+        </style>
+    </head>
+    <body id="top">
+        <p class="notice">
+            Early days: Moxon was called IdealOS until December 2026, and the
+            code and docs still use that name.
+        </p>
+
+        <nav aria-label="Main">
+            <a href="#top">Moxon</a>
+            <button type="button" popovertarget="contents">Contents</button>
+            <ul id="contents" popover>
+                <li><a href="#name">The name</a></li>
+                <li><a href="#why">Underneath</a></li>
+                <li><a href="#install">Try it</a></li>
+                <li><a href="#feedback">Feedback</a></li>
+                <li>
+                    <a href="https://github.com/moxonhq/moxon-os">GitHub</a>
+                </li>
+            </ul>
+        </nav>
+
+        <main>
+            <header class="title-page">
+                <h1>
+                    <strong>Moxon</strong> <em>or,</em>
+                    <span>A computer you can reshape, all the way down</span>
+                </h1>
+                <hr />
+                <p>
+                    Moxon is an experimental open-source operating system for
+                    people who make things. Every app is a small TypeScript
+                    program you can change while it runs, every button and
+                    window is styled by sheets you can edit, and all your things
+                    live in one database your tools can reach. It's early, and
+                    I'm looking for developers to try it and tell me what they
+                    find.
+                </p>
+                <p class="actions">
+                    <a href="#install">Try it on your Mac</a>
+                    <a href="https://github.com/moxonhq/moxon-os"
+                        >Source on GitHub</a
+                    >
+                </p>
+                <hr />
+                <p class="imprint">
+                    Built in the open under the Apache 2.0 licence. Made for the
+                    Raspberry Pi 4.
+                </p>
+            </header>
+
+            <figure>
+                <img
+                    src="desk-dark.jpg"
+                    width="1800"
+                    height="1125"
+                    alt="The Moxon desktop in its dark theme: a Photos window, an Editor with a Lisbon trip note, and an Activity Monitor showing CPU, memory, GPU and frame rate."
+                />
+                <figcaption>
+                    <b>Plate 1.</b> The desktop: Photos, the Editor and the
+                    Activity Monitor.
+                </figcaption>
+            </figure>
+
+            <section>
+                <h2 class="numb">The Preface</h2>
+                <div class="columns">
+                    <p class="motto">
+                        Think of an old joiner's workbench, with every tool
+                        within reach and a few jigs you built yourself for the
+                        jobs you do most.
+                    </p>
+                    <div>
+                        <p>
+                            Most computers hand you finished tools and a
+                            settings screen. Moxon is meant to be a workbench: a
+                            place to make things, organised the way you work,
+                            where nothing you make gets lost.
+                        </p>
+                        <p>
+                            Woodworkers don't only use tools; they build jigs,
+                            small tools made for exactly the job in front of
+                            them. Moxon expects you to do the same, from the
+                            colour of a scrollbar to an app of your own.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="name">
+                <p class="numb">Of the Name</p>
+                <div class="columns">
+                    <div>
+                        <h2>Joseph Moxon wrote the trades down</h2>
+                        <p>
+                            Joseph Moxon was a London printer and a maker of
+                            globes, maps and mathematical instruments, trading
+                            at the sign of Atlas. In 1678 he began
+                            <cite
+                                >Mechanick Exercises, or the Doctrine of
+                                Handy-Works</cite
+                            >, sold in numbers, a part at a time.
+                        </p>
+                        <p>
+                            It set out in plain English, with engraved plates,
+                            how smiths, joiners, carpenters and turners did
+                            their work. Until then that knowledge mostly passed
+                            from master to apprentice and was seldom written
+                            down.
+                        </p>
+                        <p>
+                            A second volume did the same for his own trade.
+                            Historians count it the first comprehensive manual
+                            of printing in any language, down to how to cut the
+                            punches and cast the type.
+                        </p>
+                        <p>
+                            This operating system is named for him because it
+                            wants the same thing for a computer: every part
+                            written down, open to read, and yours to remake.
+                        </p>
+                    </div>
+                    <dl class="life">
+                        <dt>1627</dt>
+                        <dd>Born in Wakefield, Yorkshire, a printer's son.</dd>
+                        <dt>1662</dt>
+                        <dd>
+                            Named hydrographer to King Charles II for his globes
+                            and charts.
+                        </dd>
+                        <dt>1678</dt>
+                        <dd>
+                            The first number of
+                            <cite>Mechanick Exercises</cite>, on smithing.
+                            Elected to the Royal Society the same year, the
+                            first tradesman among its Fellows.
+                        </dd>
+                        <dt>1683</dt>
+                        <dd>
+                            The second volume, on the whole art of printing.
+                        </dd>
+                        <dt>1691</dt>
+                        <dd>
+                            Died. Woodworkers still build the double-screw vise
+                            he described, and call it a Moxon vise.
+                        </dd>
+                    </dl>
+                </div>
+                <dl class="then">
+                    <div>
+                        <dt>His book</dt>
+                        <dd>
+                            A trade's secrets, printed for anyone who could
+                            read.
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>His method</dt>
+                        <dd>
+                            Start from the tools: name each one, draw it, then
+                            show how to make the work.
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>This system</dt>
+                        <dd>
+                            The Inspector opens any app to its layout, source
+                            and data, and every style sheet is a document you
+                            can edit.
+                        </dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section id="yours">
+                <p class="numb">Numb. I. Of Making It Yours</p>
+                <h2>Three levels, each one step deeper</h2>
+                <p>None of them needs a rebuild or a reboot.</p>
+                <ol class="levels">
+                    <li>
+                        <h3>
+                            <small>Restyle</small> Change how everything looks
+                        </h3>
+                        <p>
+                            Windows, buttons, lists, sliders and scrollbars are
+                            drawn from CSS-like style sheets: the system's, and
+                            each app's own. Edit one and the screen restyles as
+                            you type.
+                        </p>
+                        <pre><code>:root  { --accent: #d9480f; }
 @dark  { :root { --accent: #ff8a4c; } }
 .primary { background: var(--accent); }
-.primary:pressed { background: #b33c0b; }</code></pre></div>
-    <div class="lv"><span class="n">Reshape</span><h3>Change how an app works</h3>
-      <p>Apps are TypeScript. Open one in the Inspector to see its layout, source, logs and data, change it and save, or work from your editor and let it reload on every save.</p>
-      <pre><code>osctl app install --watch apps/todo</code></pre></div>
-    <div class="lv"><span class="n">Make</span><h3>Build a tool for your job</h3>
-      <p>An app is a few lines with the SDK, and your mail, notes, music and photos are already documents it can query, once you grant it access.</p>
-      <pre><code>const [count, setCount] = signal(0);
+.primary:pressed { background: #b33c0b; }</code></pre>
+                    </li>
+                    <li>
+                        <h3><small>Reshape</small> Change how an app works</h3>
+                        <p>
+                            Apps are TypeScript. Open one in the Inspector to
+                            see its layout, source, logs and data, change it and
+                            save, or work from your editor and let it reload on
+                            every save.
+                        </p>
+                        <pre><code>osctl app install --watch apps/todo</code></pre>
+                    </li>
+                    <li>
+                        <h3><small>Make</small> Build a tool for your job</h3>
+                        <p>
+                            An app is a few lines with the SDK, and your mail,
+                            notes, music and photos are already documents it can
+                            query, once you grant it access.
+                        </p>
+                        <pre><code>const [count, setCount] = signal(0);
 await openWindow({ title: "Counter" }, () =>
   vstack({ padding: 16, gap: 12 },
     label({ text: () => `Count: ${count()}` }),
     button({ label: "Add one",
-      onClick: () => setCount(n => n + 1) })));</code></pre></div>
-  </div>
+      onClick: () => setCount(n => n + 1) })));</code></pre>
+                    </li>
+                </ol>
 
-  <div class="compare">
-    <figure>
-      <div class="plate"><div class="frame" id="frame">
-        <img id="imgA" src="desk-dark.jpg" alt="The desktop with the dark style sheet." width="1800" height="1125">
-        <img id="imgB" src="desk-candy.jpg" alt="The same system with a light candy-cane style sheet: striped title bars on Activity Monitor, Terminal and Tasks." width="1800" height="1125" style="opacity:0">
-      </div></div>
-      <figcaption><b>Plate 2.</b>One build under two style sheets.</figcaption>
-    </figure>
-    <div>
-      <h3>Same system, another style sheet</h3>
-      <p class="small">Both screenshots are the same build. Only the system style sheet changed: colours, title bars, gradients and borders.</p>
-      <div class="seg" role="group" aria-label="Choose a style sheet">
-        <button type="button" data-show="A" aria-pressed="true">Dark theme</button>
-        <button type="button" data-show="B" aria-pressed="false">Candy cane</button>
-      </div>
-    </div>
-  </div>
-</div></section>
+                <section class="compare">
+                    <figure>
+                        <img
+                            src="desk-dark.jpg"
+                            width="1800"
+                            height="1125"
+                            alt="The desktop with the dark style sheet."
+                        />
+                        <img
+                            src="desk-candy.jpg"
+                            width="1800"
+                            height="1125"
+                            alt="The same system with a light candy-cane style sheet: striped title bars on Activity Monitor, Terminal and Tasks."
+                        />
+                        <figcaption>
+                            <b>Plate 2.</b> One build under two style sheets.
+                        </figcaption>
+                    </figure>
+                    <div>
+                        <h3>Same system, another style sheet</h3>
+                        <p class="note">
+                            Both screenshots are the same build. Only the system
+                            style sheet changed: colours, title bars, gradients
+                            and borders.
+                        </p>
+                        <fieldset aria-label="Choose a style sheet">
+                            <label
+                                ><input
+                                    type="radio"
+                                    name="sheet"
+                                    value="dark"
+                                    checked
+                                />
+                                Dark theme</label
+                            >
+                            <label
+                                ><input
+                                    type="radio"
+                                    name="sheet"
+                                    value="candy"
+                                />
+                                Candy cane</label
+                            >
+                        </fieldset>
+                    </div>
+                </section>
+            </section>
 
-<section class="band part" id="why"><div class="wrap">
-  <div class="numb">Numb. II. Of What Lies Underneath</div>
-  <h2>Why it's different underneath</h2>
-  <div class="rows">
-    <div><h3>No files, one database</h3><p>Mail, contacts, notes, music, settings and the apps themselves are documents in one database: searchable, linkable, and queryable live. Even style sheets are documents, which is why the screen can restyle as you edit. Importers bring files in, and everything exports back out.</p></div>
-    <div><h3>Nothing gets lost</h3><p>Every document keeps its full history as a CRDT, so you can undo a change from last week, not just the last keystroke. Backups to a USB drive or an off-site server are built in, not bolted on.</p></div>
-    <div><h3>Apps start with nothing</h3><p>A new app can't see your data or reach the network until you allow it. Every request crosses a message bus that checks permissions, and every grant is logged and can be taken back in Settings.</p></div>
-    <div><h3>Small enough to understand</h3><p>A minimal Linux with a read-only system, a Rust compositor on the GPU (wgpu), Servo for web pages, and TypeScript apps on QuickJS. It runs on a Raspberry Pi 4, and on a Mac while you develop.</p></div>
-  </div>
-</div></section>
+            <section id="why">
+                <p class="numb">Numb. II. Of What Lies Underneath</p>
+                <h2>Why it's different underneath</h2>
+                <div class="columns">
+                    <section>
+                        <h3>No files, one database</h3>
+                        <p>
+                            Mail, contacts, notes, music, settings and the apps
+                            themselves are documents in one database:
+                            searchable, linkable, and queryable live. Even style
+                            sheets are documents, which is why the screen can
+                            restyle as you edit. Importers bring files in, and
+                            everything exports back out.
+                        </p>
+                    </section>
+                    <section>
+                        <h3>Nothing gets lost</h3>
+                        <p>
+                            Every document keeps its full history as a CRDT, so
+                            you can undo a change from last week, not just the
+                            last keystroke. Backups to a USB drive or an
+                            off-site server are built in, not bolted on.
+                        </p>
+                    </section>
+                    <section>
+                        <h3>Apps start with nothing</h3>
+                        <p>
+                            A new app can't see your data or reach the network
+                            until you allow it. Every request crosses a message
+                            bus that checks permissions, and every grant is
+                            logged and can be taken back in Settings.
+                        </p>
+                    </section>
+                    <section>
+                        <h3>Small enough to understand</h3>
+                        <p>
+                            A minimal Linux with a read-only system, a Rust
+                            compositor on the GPU (wgpu), Servo for web pages,
+                            and TypeScript apps on QuickJS. It runs on a
+                            Raspberry Pi 4, and on a Mac while you develop.
+                        </p>
+                    </section>
+                </div>
+            </section>
 
-<section class="band part" id="install"><div class="wrap">
-  <div class="numb">Numb. III. Of Trying It</div>
-  <div class="two">
-    <div>
-      <h2>Try it on your Mac today</h2>
-      <p>The whole desktop runs in a window, with sample music, photos, documents and a pretend inbox, so you can poke at everything without risking your own things.</p>
-      <div class="cmds"><pre><code>git clone https://github.com/moxonhq/moxon-os
+            <section id="install">
+                <p class="numb">Numb. III. Of Trying It</p>
+                <div class="columns">
+                    <section>
+                        <h2>Try it on your Mac today</h2>
+                        <p>
+                            The whole desktop runs in a window, with sample
+                            music, photos, documents and a pretend inbox, so you
+                            can poke at everything without risking your own
+                            things.
+                        </p>
+                        <pre
+                            class="commands"
+                        ><code>git clone https://github.com/moxonhq/moxon-os
 cd moxon-os
-make demo WEB=no</code></pre><button class="copy" type="button">Copy</button></div>
-      <p class="small" style="margin-top:12px">You need Rust 1.95 or newer and Node 22.18 or newer. The first start compiles everything, so give it a while. <code>WEB=no</code> leaves out the web browser, which takes about another half hour to build.</p>
-    </div>
-    <div>
-      <h2>Put it on your Pi <span class="soon">image in preparation</span></h2>
-      <p>The first downloadable image is being prepared (<a href="https://github.com/moxonhq/moxon-os/issues/678">progress on GitHub</a>). It's made for a Raspberry Pi 4 with 2 GB of memory and a 16 GB card; bigger ones are welcome.</p>
-      <p>You can already build a developer image on a Mac with Lima, in about 45 minutes the first time:</p>
-      <div class="cmds"><pre><code>tools/build-image rpi4
+make demo WEB=no</code></pre>
+                        <p class="note">
+                            You need Rust 1.95 or newer and Node 22.18 or newer.
+                            The first start compiles everything, so give it a
+                            while. <code>WEB=no</code> leaves out the web
+                            browser, which takes about another half hour to
+                            build.
+                        </p>
+                    </section>
+                    <section>
+                        <h2>
+                            Put it on your Pi
+                            <small>image in preparation</small>
+                        </h2>
+                        <p>
+                            The first downloadable image is being prepared (<a
+                                href="https://github.com/moxonhq/moxon-os/issues/678"
+                                >progress on GitHub</a
+                            >). It's made for a Raspberry Pi 4 with 2 GB of
+                            memory and a 16 GB card; bigger ones are welcome.
+                        </p>
+                        <p>
+                            You can already build a developer image on a Mac
+                            with Lima, in about 45 minutes the first time:
+                        </p>
+                        <pre class="commands"><code>tools/build-image rpi4
 diskutil list external
-tools/flash-sd /dev/diskN rpi4</code></pre><button class="copy" type="button">Copy</button></div>
-      <p class="small" style="margin-top:12px">Flashing erases the card, so check the disk number first. Developer images allow SSH access: use them only on your own network.</p>
-    </div>
-  </div>
-</div></section>
+tools/flash-sd /dev/diskN rpi4</code></pre>
+                        <p class="note">
+                            Flashing erases the card, so check the disk number
+                            first. Developer images allow SSH access: use them
+                            only on your own network.
+                        </p>
+                    </section>
+                </div>
+            </section>
 
-<section class="band part" id="app"><div class="wrap">
-  <div class="numb">Numb. IV. Of Writing an App</div>
-  <div class="two">
-    <div>
-      <h2>Write your first app</h2>
-      <p>Apps are plain TypeScript files, and you don't need a Pi to write one. The desktop in a window on your Mac runs them just the same.</p>
-      <ol class="steps">
-        <li><div>Start the desktop from the <code>moxon-os</code> folder.</div></li>
-        <li><div>Copy the counter example to a folder of your own under <code>apps/</code>.</div></li>
-        <li><div>Install it with <code>--watch</code>: every save rebuilds and restarts it.</div></li>
-        <li><div>Restyle it live with its <code>style.css</code>, or the Style Editor app.</div></li>
-      </ol>
-    </div>
-    <div>
-      <div class="cmds"><pre><code>make mac WEB=no
+            <section id="app">
+                <p class="numb">Numb. IV. Of Writing an App</p>
+                <div class="columns">
+                    <div>
+                        <h2>Write your first app</h2>
+                        <p>
+                            Apps are plain TypeScript files, and you don't need
+                            a Pi to write one. The desktop in a window on your
+                            Mac runs them just the same.
+                        </p>
+                        <ol class="steps">
+                            <li>
+                                Start the desktop from the
+                                <code>moxon-os</code> folder.
+                            </li>
+                            <li>
+                                Copy the counter example to a folder of your own
+                                under <code>apps/</code>.
+                            </li>
+                            <li>
+                                Install it with <code>--watch</code>: every save
+                                rebuilds and restarts it.
+                            </li>
+                            <li>
+                                Restyle it live with its <code>style.css</code>,
+                                or the Style Editor app.
+                            </li>
+                        </ol>
+                    </div>
+                    <div>
+                        <pre class="commands"><code>make mac WEB=no
 
 # then, in another terminal
 cp -r fixtures/apps/counter apps/my-tool
-cargo run -p osctl -- app install --watch apps/my-tool</code></pre><button class="copy" type="button">Copy</button></div>
-      <p class="small" style="margin-top:12px">The <a href="https://moxonhq.github.io/moxon-os/api.html">API reference</a> covers the SDK, the database, windows, widgets and style sheets.</p>
-    </div>
-  </div>
-</div></section>
+cargo run -p osctl -- app install --watch apps/my-tool</code></pre>
+                        <p class="note">
+                            The
+                            <a
+                                href="https://moxonhq.github.io/moxon-os/api.html"
+                                >API reference</a
+                            >
+                            covers the SDK, the database, windows, widgets and
+                            style sheets.
+                        </p>
+                    </div>
+                </div>
+            </section>
 
-<section class="band part status" id="status"><div class="wrap">
-  <div class="numb">Numb. V. Of Its Present State</div>
-  <div class="two">
-    <div>
-      <h2>Where it stands</h2>
-      <p>Moxon is a research project that one person uses every day. More than thirty apps run on it, including Mail, Calendar, Contacts, Music, Photos, Videos, an Editor, Tasks, Feeds, a web browser and a Terminal, plus tools for making tools: the Inspector, the Style Editor, Shader Lab and Type Lab.</p>
-    </div>
-    <div>
-      <h3>Rough edges to expect</h3>
-      <ul>
-        <li>One user per device. Made for the Raspberry Pi 4, and runs in a window on a Mac.</li>
-        <li>Existing Linux desktop apps don't run; everything is written for it.</li>
-        <li>Syncing between devices has only just started (Tasks syncs between a Pi and a Mac).</li>
-        <li>The browser is Servo, and some sites don't render yet.</li>
-        <li>No downloadable image or built-in updates yet; both are in progress.</li>
-      </ul>
-    </div>
-  </div>
-</div></section>
+            <section id="status">
+                <p class="numb">Numb. V. Of Its Present State</p>
+                <div class="columns">
+                    <div>
+                        <h2>Where it stands</h2>
+                        <p>
+                            Moxon is a research project that one person uses
+                            every day. More than thirty apps run on it,
+                            including Mail, Calendar, Contacts, Music, Photos,
+                            Videos, an Editor, Tasks, Feeds, a web browser and a
+                            Terminal, plus tools for making tools: the
+                            Inspector, the Style Editor, Shader Lab and Type
+                            Lab.
+                        </p>
+                    </div>
+                    <section>
+                        <h3>Rough edges to expect</h3>
+                        <ul>
+                            <li>
+                                One user per device. Made for the Raspberry Pi
+                                4, and runs in a window on a Mac.
+                            </li>
+                            <li>
+                                Existing Linux desktop apps don't run;
+                                everything is written for it.
+                            </li>
+                            <li>
+                                Syncing between devices has only just started
+                                (Tasks syncs between a Pi and a Mac).
+                            </li>
+                            <li>
+                                The browser is Servo, and some sites don't
+                                render yet.
+                            </li>
+                            <li>
+                                No downloadable image or built-in updates yet;
+                                both are in progress.
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+            </section>
 
-<section class="band part close" id="feedback"><div class="wrap">
-  <div class="numb">Numb. VI. Of What You Find</div>
-  <div class="two">
-    <div>
-      <h2>Tell me what you find</h2>
-      <p>The most useful feedback right now is about what it's like to live in it and to change it.</p>
-      <ul class="qs">
-        <li>What did you change first, and how long did it take?</li>
-        <li>What did you want to change but couldn't?</li>
-        <li>Did you make a tool of your own? What was it?</li>
-        <li>What did you miss from your usual computer? Did you lose anything?</li>
-        <li>Where did setup trip you up?</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Where to send it</h3>
-      <p><b>Bugs and ideas:</b> <a href="https://github.com/moxonhq/moxon-os/issues">GitHub issues</a>.<br><b>Questions and show-and-tell:</b> <a href="https://github.com/moxonhq/moxon-os/discussions">GitHub Discussions</a>.<br><b>Chat:</b> <a href="https://matrix.to/#/#moxon:matrix.org">#moxon:matrix.org</a> on Matrix.</p>
-      <div class="ctas"><a class="btn go" href="https://github.com/moxonhq/moxon-os/issues/new">Open an issue</a><a class="btn" href="https://github.com/moxonhq/moxon-os">Star the repo</a></div>
-    </div>
-  </div>
-</div></section>
+            <section id="feedback">
+                <p class="numb">Numb. VI. Of What You Find</p>
+                <div class="columns">
+                    <div>
+                        <h2>Tell me what you find</h2>
+                        <p>
+                            The most useful feedback right now is about what
+                            it's like to live in it and to change it.
+                        </p>
+                        <ul>
+                            <li>
+                                What did you change first, and how long did it
+                                take?
+                            </li>
+                            <li>What did you want to change but couldn't?</li>
+                            <li>
+                                Did you make a tool of your own? What was it?
+                            </li>
+                            <li>
+                                What did you miss from your usual computer? Did
+                                you lose anything?
+                            </li>
+                            <li>Where did setup trip you up?</li>
+                        </ul>
+                    </div>
+                    <section>
+                        <h3>Where to send it</h3>
+                        <ul class="where">
+                            <li>
+                                <b>Bugs and ideas:</b>
+                                <a
+                                    href="https://github.com/moxonhq/moxon-os/issues"
+                                    >GitHub issues</a
+                                >.
+                            </li>
+                            <li>
+                                <b>Questions and show-and-tell:</b>
+                                <a
+                                    href="https://github.com/moxonhq/moxon-os/discussions"
+                                    >GitHub Discussions</a
+                                >.
+                            </li>
+                            <li>
+                                <b>Chat:</b>
+                                <a href="https://matrix.to/#/#moxon:matrix.org"
+                                    >#moxon:matrix.org</a
+                                >
+                                on Matrix.
+                            </li>
+                        </ul>
+                        <p class="actions">
+                            <a
+                                href="https://github.com/moxonhq/moxon-os/issues/new"
+                                >Open an issue</a
+                            >
+                            <a href="https://github.com/moxonhq/moxon-os"
+                                >Star the repo</a
+                            >
+                        </p>
+                    </section>
+                </div>
+            </section>
+        </main>
 
-<footer class="band" style="padding-block:28px"><div class="wrap">
-  <div>
-    <p>Moxon, an open-source operating system for people who make things. Named after Joseph Moxon (1627–1691).</p>
-    <p>Headings are set in the Fell types, which Oxford's press bought in the early 1670s, a few years before Moxon began his book, in Igino Marini's digital revival.</p>
-  </div>
-  <p><a href="https://github.com/moxonhq/moxon-os">github.com/moxonhq/moxon-os</a> · <a href="https://moxonhq.github.io/moxon-os/">Docs</a></p>
-</div></footer>
+        <footer>
+            <p>
+                Moxon, an open-source operating system for people who make
+                things. Named after Joseph Moxon (1627–1691).
+            </p>
+            <p>
+                Headings are set in the Fell types, which Oxford's press bought
+                in the early 1670s, a few years before Moxon began his book, in
+                Igino Marini's digital revival.
+            </p>
+            <p>
+                <a href="https://github.com/moxonhq/moxon-os"
+                    >github.com/moxonhq/moxon-os</a
+                >
+                · <a href="https://moxonhq.github.io/moxon-os/">Docs</a>
+            </p>
+        </footer>
 
-<script>
-{
-const a=document.getElementById("imgA"),b=document.getElementById("imgB");
-for(const btn of document.querySelectorAll("[data-show]")){
-  btn.addEventListener("click",()=>{
-    const showB=btn.dataset.show==="B";
-    b.style.opacity=showB?"1":"0";a.style.opacity=showB?"0":"1";
-    for(const o of document.querySelectorAll("[data-show]"))o.setAttribute("aria-pressed",String(o===btn));
-  });
-}
-const menu=document.querySelector(".menu");
-for(const l of menu.querySelectorAll("a"))l.addEventListener("click",()=>{menu.open=false});
-for(const c of document.querySelectorAll(".copy")){
-  c.addEventListener("click",async()=>{
-    const t=c.parentElement.querySelector("code").textContent;
-    try{await navigator.clipboard.writeText(t);c.textContent="Copied"}catch(e){c.textContent="Select to copy"}
-    setTimeout(()=>{c.textContent="Copy"},1800);
-  });
-}
-}
-</script>
-</body>
+        <script type="module">
+            // Close the phone menu when a link in it is chosen.
+            const contents = document.getElementById("contents");
+            contents.addEventListener("click", (event) => {
+                if (event.target.closest("a")) contents.hidePopover();
+            });
+
+            // Give each block of commands a Copy button.
+            for (const pre of document.querySelectorAll("pre.commands")) {
+                const box = document.createElement("div");
+                const button = document.createElement("button");
+                box.className = "copyable";
+                button.type = "button";
+                button.textContent = "Copy";
+                button.addEventListener("click", async () => {
+                    try {
+                        await navigator.clipboard.writeText(pre.textContent);
+                        button.textContent = "Copied";
+                    } catch {
+                        button.textContent = "Select to copy";
+                    }
+                    setTimeout(() => {
+                        button.textContent = "Copy";
+                    }, 1800);
+                });
+                pre.replaceWith(box);
+                box.append(pre, button);
+            }
+        </script>
+    </body>
 </html>
