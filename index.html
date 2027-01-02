@@ -617,10 +617,10 @@
             <a href="#top">Moxon</a>
             <button type="button" popovertarget="contents">Contents</button>
             <ul id="contents" popover>
-                <li><a href="#name">The name</a></li>
-                <li><a href="#why">Underneath</a></li>
-                <li><a href="#install">Try it</a></li>
-                <li><a href="#feedback">Feedback</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#install">Install</a></li>
+                <li><a href="#feedback">Get Involved</a></li>
                 <li>
                     <a href="https://github.com/moxonhq/moxon-os">GitHub</a>
                 </li>
@@ -630,289 +630,233 @@
         <main>
             <header class="title-page">
                 <h1>
-                    <strong>Moxon</strong> <em>or,</em>
-                    <span>A computer you can reshape, all the way down</span>
+                    <strong>Moxon</strong> <em>a novel</em>
+                    <span>open source desktop operating system</span>
                 </h1>
                 <hr />
                 <p>
-                    Moxon is an experimental open-source operating system for
-                    people who make things. Every app is a small TypeScript
-                    program you can change while it runs, every button and
-                    window is styled by sheets you can edit, and all your things
-                    live in one database your tools can reach. It's early, and
-                    I'm looking for developers to try it and tell me what they
-                    find.
+                    Moxon is a new open source desktop operating system, built
+                    on a Linux core, to research new user interfaces and
+                    interaction ideas. Moxon is lightweight (runs on a 2GB
+                    Raspberry Pi 4 or higher), with a novel architecture (one
+                    database, zero-permission apps), and extremely hackable
+                    (live inspect any app, restyle the OS with CSS).
                 </p>
-                <p class="actions">
-                    <a href="#install">Try it on your Mac</a>
-                    <a href="https://github.com/moxonhq/moxon-os"
-                        >Source on GitHub</a
+                <p>
+                    Moxon is named after
+                    <a href="https://en.wikipedia.org/wiki/Joseph_Moxon"
+                        >Joseph Moxon</a
+                    >, a 17th century english hydrographer, printer, inventor,
+                    and author of
+                    <a
+                        href="https://blog.lostartpress.com/2013/05/13/free-download-joseph-moxons-mechanick-exercises/"
+                        >Mechanick Exercises</a
                     >
-                </p>
-                <hr />
-                <p class="imprint">
-                    Built in the open under the Apache 2.0 licence. Made for the
-                    Raspberry Pi 4.
+                    the first ‘how to’ manual for smithing, joinery, wood
+                    turning, bricklaying, and printing.
                 </p>
             </header>
 
-            <figure>
-                <img
-                    src="desk-dark.jpg"
-                    width="1800"
-                    height="1125"
-                    alt="The Moxon desktop in its dark theme: a Photos window, an Editor with a Lisbon trip note, and an Activity Monitor showing CPU, memory, GPU and frame rate."
-                />
-                <figcaption>
-                    <b>Plate 1.</b> The desktop: Photos, the Editor and the
-                    Activity Monitor.
-                </figcaption>
-            </figure>
+            <section id="about">
+                <p class="numb">Numb. I. Of The Whys of Moxon</p>
+                <h2>About</h2>
 
-            <section>
-                <h2 class="numb">The Preface</h2>
-                <div class="columns">
-                    <p class="motto">
-                        Think of an old joiner's workbench, with every tool
-                        within reach and a few jigs you built yourself for the
-                        jobs you do most.
-                    </p>
-                    <div>
-                        <p>
-                            Most computers hand you finished tools and a
-                            settings screen. Moxon is meant to be a workbench: a
-                            place to make things, organised the way you work,
-                            where nothing you make gets lost.
-                        </p>
-                        <p>
-                            Woodworkers don't only use tools; they build jigs,
-                            small tools made for exactly the job in front of
-                            them. Moxon expects you to do the same, from the
-                            colour of a scrollbar to an app of your own.
-                        </p>
-                    </div>
-                </div>
-            </section>
+                <p>
+                    Over a decade ago I started lamenting about the sorry state
+                    of destop operating system innovation, and designed my Ideal
+                    OS. Over the years I’ve built various prototypes, but an OS
+                    is too much for one person to build, until 2026 and the Age
+                    of AI. Thanks to copious design docs, a ton of tokens, and
+                    being laid off, I’ve now built the first alpha of Moxon, an
+                    open source OS that gives me a platform to experiment with
+                    these ideas. Some of my research topics are:
+                </p>
 
-            <section id="name">
-                <p class="numb">Of the Name</p>
-                <div class="columns">
-                    <div>
-                        <h2>Joseph Moxon wrote the trades down</h2>
-                        <p>
-                            Joseph Moxon was a London printer and a maker of
-                            globes, maps and mathematical instruments, trading
-                            at the sign of Atlas. In 1678 he began
-                            <cite
-                                >Mechanick Exercises, or the Doctrine of
-                                Handy-Works</cite
-                            >, sold in numbers, a part at a time.
-                        </p>
-                        <p>
-                            It set out in plain English, with engraved plates,
-                            how smiths, joiners, carpenters and turners did
-                            their work. Until then that knowledge mostly passed
-                            from master to apprentice and was seldom written
-                            down.
-                        </p>
-                        <p>
-                            A second volume did the same for his own trade.
-                            Historians count it the first comprehensive manual
-                            of printing in any language, down to how to cut the
-                            punches and cast the type.
-                        </p>
-                        <p>
-                            This operating system is named for him because it
-                            wants the same thing for a computer: every part
-                            written down, open to read, and yours to remake.
-                        </p>
-                    </div>
-                    <dl class="life">
-                        <dt>1627</dt>
-                        <dd>Born in Wakefield, Yorkshire, a printer's son.</dd>
-                        <dt>1662</dt>
-                        <dd>
-                            Named hydrographer to King Charles II for his globes
-                            and charts.
-                        </dd>
-                        <dt>1678</dt>
-                        <dd>
-                            The first number of
-                            <cite>Mechanick Exercises</cite>, on smithing.
-                            Elected to the Royal Society the same year, the
-                            first tradesman among its Fellows.
-                        </dd>
-                        <dt>1683</dt>
-                        <dd>
-                            The second volume, on the whole art of printing.
-                        </dd>
-                        <dt>1691</dt>
-                        <dd>
-                            Died. Woodworkers still build the double-screw vise
-                            he described, and call it a Moxon vise.
-                        </dd>
-                    </dl>
-                </div>
-                <dl class="then">
-                    <div>
-                        <dt>His book</dt>
-                        <dd>
-                            A trade's secrets, printed for anyone who could
-                            read.
-                        </dd>
-                    </div>
-                    <div>
-                        <dt>His method</dt>
-                        <dd>
-                            Start from the tools: name each one, draw it, then
-                            show how to make the work.
-                        </dd>
-                    </div>
-                    <div>
-                        <dt>This system</dt>
-                        <dd>
-                            The Inspector opens any app to its layout, source
-                            and data, and every style sheet is a document you
-                            can edit.
-                        </dd>
-                    </div>
-                </dl>
-            </section>
-
-            <section id="yours">
-                <p class="numb">Numb. I. Of Making It Yours</p>
-                <h2>Three levels, each one step deeper</h2>
-                <p>None of them needs a rebuild or a reboot.</p>
-                <ol class="levels">
+                <ul>
                     <li>
-                        <h3>
-                            <small>Restyle</small> Change how everything looks
-                        </h3>
-                        <p>
-                            Windows, buttons, lists, sliders and scrollbars are
-                            drawn from CSS-like style sheets: the system's, and
-                            each app's own. Edit one and the screen restyles as
-                            you type.
-                        </p>
-                        <pre><code>:root  { --accent: #d9480f; }
-@dark  { :root { --accent: #ff8a4c; } }
-.primary { background: var(--accent); }
-.primary:pressed { background: #b33c0b; }</code></pre>
+                        Can we radically simplify app code through centralizing
+                        storage and communication?
                     </li>
                     <li>
-                        <h3><small>Reshape</small> Change how an app works</h3>
-                        <p>
-                            Apps are TypeScript. Open one in the Inspector to
-                            see its layout, source, logs and data, change it and
-                            save, or work from your editor and let it reload on
-                            every save.
-                        </p>
-                        <pre><code>osctl app install --watch apps/todo</code></pre>
+                        How can we maintain privacy when apps are potentially
+                        malicious?
                     </li>
                     <li>
-                        <h3><small>Make</small> Build a tool for your job</h3>
-                        <p>
-                            An app is a few lines with the SDK, and your mail,
-                            notes, music and photos are already documents it can
-                            query, once you grant it access.
-                        </p>
-                        <pre><code>const [count, setCount] = signal(0);
-await openWindow({ title: "Counter" }, () =>
-  vstack({ padding: 16, gap: 12 },
-    label({ text: () => `Count: ${count()}` }),
-    button({ label: "Add one",
-      onClick: () => setCount(n => n + 1) })));</code></pre>
+                        How can a window manager help the user organize their
+                        workflow?
                     </li>
-                </ol>
+                    <li>
+                        How powerful can a local AI model be on a Raspberry Pi
+                        4?
+                    </li>
+                    <li>
+                        Can text to speech and speech to text run realtime on a
+                        Raspberry Pi 4?
+                    </li>
+                    <li>
+                        How can we make document versioning easy to use and
+                        understand?
+                    </li>
+                    <li>
+                        Can we make an app store / ecosystem that avoids ad
+                        monetization and slot machine mechanics?
+                    </li>
+                    <li>
+                        Can we have both security and radical customization?
+                    </li>
+                </ul>
 
-                <section class="compare">
-                    <figure>
-                        <img
-                            src="desk-dark.jpg"
-                            width="1800"
-                            height="1125"
-                            alt="The desktop with the dark style sheet."
-                        />
-                        <img
-                            src="desk-candy.jpg"
-                            width="1800"
-                            height="1125"
-                            alt="The same system with a light candy-cane style sheet: striped title bars on Activity Monitor, Terminal and Tasks."
-                        />
-                        <figcaption>
-                            <b>Plate 2.</b> One build under two style sheets.
-                        </figcaption>
-                    </figure>
-                    <div>
-                        <h3>Same system, another style sheet</h3>
-                        <p class="note">
-                            Both screenshots are the same build. Only the system
-                            style sheet changed: colours, title bars, gradients
-                            and borders.
-                        </p>
-                        <fieldset aria-label="Choose a style sheet">
-                            <label
-                                ><input
-                                    type="radio"
-                                    name="sheet"
-                                    value="dark"
-                                    checked
-                                />
-                                Dark theme</label
-                            >
-                            <label
-                                ><input
-                                    type="radio"
-                                    name="sheet"
-                                    value="candy"
-                                />
-                                Candy cane</label
-                            >
-                        </fieldset>
-                    </div>
-                </section>
+                <p>
+                    Though built from a Linux base, Moxon has a completely new
+                    architecture. Apps are lightweight interpreted-only
+                    TypeScript programs with zero permissions by default,
+                    running in secure isolated environments. All data is stored
+                    in a system wide database, and all drawing is done by the
+                    compositing window manager using Vulkan in Rust. Our goal is
+                    a solid 60 FPS on a Raspberry Pi 4 with 2GB of RAM, even
+                    with many programs running at once. Isolated system services
+                    handle securely parsing external data & html, playing back
+                    media, and synchronizing mail, calendars, and chat. This
+                    separation makes it very easy to build new applications that
+                    reuse the existing services, and to plug in new mail,
+                    calendar, and chat service providers.
+                </p>
             </section>
 
-            <section id="why">
+            <section id="features">
                 <p class="numb">Numb. II. Of What Lies Underneath</p>
-                <h2>Why it's different underneath</h2>
+                <h2>Features</h2>
+                <p>
+                    Moxon is for people who want to hack and fully customize
+                    their work enviornment to fit their needs, like a master
+                    craftsman creates custom jigs. The entire UI is styled with
+                    live editable CSS, all keybindings use global shortcuts, and
+                    the desktop can use images, noise gradients, and even
+                    interactive snow. Edit any application live using the
+                    Inspector tool.
+                </p>
+                <p>
+                    Hackability is still a work in progress. In the future we
+                    want to let you build your own custom mail apps, feed
+                    readers, and crazy new interfaces using the common building
+                    blocks. <i>feed reader + audio playback == podcasts</i>!
+                </p>
+
                 <div class="columns">
                     <section>
-                        <h3>No files, one database</h3>
+                        <h3>Mail, Todos, Notes, Text Editor, Chat</h3>
                         <p>
-                            Mail, contacts, notes, music, settings and the apps
-                            themselves are documents in one database:
-                            searchable, linkable, and queryable live. Even style
-                            sheets are documents, which is why the screen can
-                            restyle as you edit. Importers bring files in, and
-                            everything exports back out.
+                            Moxon comes with basic productivity tools, enough to
+                            be a useful base, but the real innovation is yet to
+                            come. We want to see multiple email backends, text
+                            editors for researchers.
+                        </p>
+                        * chat: matrix * email: gmail * screenshots
+                    </section>
+
+                    <section>
+                        <h3>Compositing Window Manager and Scenegraph</h3>
+                        <p>
+                            Every pixel is drawn with Vulkan 1.3, supported by
+                            the Rasbperry Pi 4’s GPU, and windows are
+                            dynamically promoted to hardware planes for better
+                            performance.
+                        </p>
+                        <p>
+                            The UI toolkit is implemented by a scenegraph in the
+                            compositor so slow apps can’t slow down the rest of
+                            the system.
+                        </p>
+                        <ul>
+                            <li>
+                                Special apps (ex: Servo webrowser) write to zero
+                                copy dma-buf’s for faster repaints.
+                            </li>
+                            <li>experimental transition animations.</li>
+                            <li>
+                                experimental shader effects (see the Developer
+                                folder)
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h3>CSS styling</h3>
+                        <p>
+                            Every app uses the built in scenegraph and UI
+                            library, which is fully styled with a subset of CSS,
+                            enabling live theme editing.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h3>Live App inspecting</h3>
+
+                        <p>
+                            Every app can be inspected and modified live,
+                            including logs, database queries, and editing the
+                            scenegraph tree at runtime.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h3>global keybindings</h3>
+                        <p>
+                            Apps receive commands, not keystrokes, so you can
+                            set your preferred keymap once and have it respected
+                            everywhere.
                         </p>
                     </section>
                     <section>
-                        <h3>Nothing gets lost</h3>
+                        <h3>Experimental local-only AI:</h3>
                         <p>
-                            Every document keeps its full history as a CRDT, so
-                            you can undo a change from last week, not just the
-                            last keystroke. Backups to a USB drive or an
-                            off-site server are built in, not bolted on.
+                            AI is still a rapidly changing field, so we are just
+                            dipping our toes in. Planned
+                        </p>
+                        <ul>
+                            <li>
+                                text to speech (currently using *model name*)
+                            </li>
+                            <li>
+                                Email categorization uses an experimental model
+                                I tried on test html.
+                            </li>
+                            <li>PDF OCR (using the *name* crate)</li>
+                            <li>PDF text summarization (miminal support)</li>
+                            <li>Speech recognition (no support yet)</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h3>Web Browser</h3>
+                        <p>Moxon has two webbrowsers: Web Lite and Web Full.</p>
+                        <p>
+                            <b>Web Full</b> is built on
+                            <a href="https://servo.org/">Servo</a>
+                            and gives you the full web experience. (audio,
+                            video, & webGL not supported yet).
+                        </p>
+
+                        <p>
+                            <b> Web Lite</b> is a new minimal browser & engine
+                            designed to load quickly, use little memory, and
+                            handle html email, help pages, feed reader, and
+                            other embedded content. Weblite supports the most
+                            common HTML & CSS features, but no Javascript,
+                            because not every page needs a full browser.
                         </p>
                     </section>
+
                     <section>
-                        <h3>Apps start with nothing</h3>
+                        <h3>Audio and Video</h3>
                         <p>
-                            A new app can't see your data or reach the network
-                            until you allow it. Every request crosses a message
-                            bus that checks permissions, and every grant is
-                            logged and can be taken back in Settings.
-                        </p>
-                    </section>
-                    <section>
-                        <h3>Small enough to understand</h3>
-                        <p>
-                            A minimal Linux with a read-only system, a Rust
-                            compositor on the GPU (wgpu), Servo for web pages,
-                            and TypeScript apps on QuickJS. It runs on a
-                            Raspberry Pi 4, and on a Mac while you develop.
+                            * Moxon supports common audio and video formats and
+                            bundles a music and video player. All import and
+                            playback is handled by secure server processes so
+                            you can easily build your own media player for your
+                            specific needs. Thanks to special hardware support
+                            on the Raspberry Pi we can even play 4k videos from
+                            a Jellyfin server.
                         </p>
                     </section>
                 </div>
@@ -920,6 +864,14 @@ await openWindow({ title: "Counter" }, () =>
 
             <section id="install">
                 <p class="numb">Numb. III. Of Trying It</p>
+                <p>
+                    Moxon is a custom Linux OS, initally targeting the Raspberry
+                    Pi 4 and up, but it can also run in a window on other
+                    operating systems. We don’t have a release system image yet,
+                    so for now you’ll have to run it on your development
+                    computer with:
+                </p>
+
                 <div class="columns">
                     <section>
                         <h2>Try it on your Mac today</h2>
@@ -942,6 +894,7 @@ make demo WEB=no</code></pre>
                             build.
                         </p>
                     </section>
+
                     <section>
                         <h2>
                             Put it on your Pi
@@ -970,7 +923,7 @@ tools/flash-sd /dev/diskN rpi4</code></pre>
                 </div>
             </section>
 
-            <section id="app">
+            <!--<section id="app">
                 <p class="numb">Numb. IV. Of Writing an App</p>
                 <div class="columns">
                     <div>
@@ -1016,9 +969,9 @@ cargo run -p osctl -- app install --watch apps/my-tool</code></pre>
                         </p>
                     </div>
                 </div>
-            </section>
+            </section>-->
 
-            <section id="status">
+            <!--<section id="status">
                 <p class="numb">Numb. V. Of Its Present State</p>
                 <div class="columns">
                     <div>
@@ -1059,34 +1012,38 @@ cargo run -p osctl -- app install --watch apps/my-tool</code></pre>
                         </ul>
                     </section>
                 </div>
-            </section>
+            </section>-->
 
             <section id="feedback">
-                <p class="numb">Numb. VI. Of What You Find</p>
+                <p class="numb">Numb. IV. Of What You Find</p>
                 <div class="columns">
                     <div>
-                        <h2>Tell me what you find</h2>
+                        <h2>Get Involved</h2>
                         <p>
-                            The most useful feedback right now is about what
-                            it's like to live in it and to change it.
+                            I need your help to make Moxon real. Please file
+                            bugs, join the chat, make some styles, and write
+                            some apps. Plus games. Every OS needs games.
                         </p>
                         <ul>
                             <li>
-                                What did you change first, and how long did it
-                                take?
-                            </li>
-                            <li>What did you want to change but couldn't?</li>
-                            <li>
-                                Did you make a tool of your own? What was it?
+                                <a href="https://github.com/moxonhq/moxon-os"
+                                    >get the source</a
+                                >
                             </li>
                             <li>
-                                What did you miss from your usual computer? Did
-                                you lose anything?
+                                <a
+                                    href="https://github.com/moxonhq/moxon-os/issues"
+                                    >file a bug</a
+                                >
                             </li>
-                            <li>Where did setup trip you up?</li>
+                            <li>
+                                <a href="https://matrix.to/#/#moxon:matrix.org"
+                                    >join the chat on matrix</a
+                                >
+                            </li>
                         </ul>
                     </div>
-                    <section>
+                    <!--<section>
                         <h3>Where to send it</h3>
                         <ul class="where">
                             <li>
@@ -1120,7 +1077,7 @@ cargo run -p osctl -- app install --watch apps/my-tool</code></pre>
                                 >Star the repo</a
                             >
                         </p>
-                    </section>
+                    </section>-->
                 </div>
             </section>
         </main>
